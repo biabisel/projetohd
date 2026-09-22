@@ -9,6 +9,7 @@
 :root {
     --color-light: #f4f4f4;
     --color-orange: #ff6600;
+    --color-orange-alpha: rgba(256, 102, 0, .15);
     --color-dark: #111;
     --spacing-sm: 10px;
     --spacing-md: 20px;
@@ -52,6 +53,7 @@ ul, ol {
     background-size: cover;
     background-position: center;
     color: var(--color-light);
+    background-attachment: fixed;
 }
 
 .header-hero {
@@ -91,7 +93,7 @@ ul, ol {
 
 .btn {
     border: 2px solid var(--color-orange);
-    background-color: var(--color-orange);
+    background-color: var(--color-orange-alpha);
     padding: var(--spacing-sm) var(--spacing-lg);
     border-radius: 80px;
     transition: .5s;
@@ -118,8 +120,8 @@ ul, ol {
 }
 
 .motos {
-     height: 100dvh;
-     width: 90%;
+     min-height: 100dvh;
+     width: 95%;
      padding: var(--spacing-md);
      background-color: var(--color-dark);
      color: var(--color-light);
@@ -128,24 +130,130 @@ ul, ol {
 
 .grid-motos {
     width: 100%;
+    margin-block: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    
 }
 
 .moto-item {
+    border: 1px solid rgba(255,102,0);
+    box-shadow: 0 0 10px var(--color-orange-alpha);
     width: 30%;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    text-align: center;
+    transition: scale .5s;
+    margin: var(--spacing-md);
+    animation: viewAnimation both;
+    animation-timeline: view(70% 20%);
+}
+
+.moto-item:hover {
+    scale: 1.05;
 }
 
 .moto-item img {
-    width: 100%;
+    width: 90%;
+    border-radius: 20px;
 }
 
 .motos h2 {
     font-size: 8vmin;
 }
 
+.moto-item-p {
+    width: 80%;
+}
+
 .color-orange {
     color: var(--color-orange);
 }
 
-.conheca, .galeria {
-    height: 100dvh;
+@keyframes identifier {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (width <= 900px) {
+    .moto-item {
+    width: 80%;
+    }
+}
+
+.galeria {
+    min-height: 100dvh;
+    color: var(--color-light);
+    width: 95%;
+    margin: auto;
+}
+
+.galeria h2 {
+    font-size: 8vmin;
+    padding-block: var(--spacing-md);
+}
+
+.galeria-grid {
+    columns: 3 300px;
+    width: 95%;
+    margin: auto;
+}
+
+.galeria-grid img {
+    width: 100%;
+    display: block;
+    margin: var(--spacing-sm);
+    border-radius: 8px;
+    border: 1px solid var(--color-light);
+    filter: grayscale(1);
+    transition: .5s;
+    position: relative;
+}
+
+.galeria-grid img:hover {
+    filter: grayscale(0);
+    scale: 1.1;
+    z-index: 1;
+}
+
+.contato {
+    height: 300dvh;
+    background-color: var(--color-dark);
+    margin-top: var(--spacing-lg);
+    color: var(--color-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--spacing-md);
+
+    h4 {
+        font-size: 3vmin;
+    }
+
+    .icons {
+        display: flex;
+        gap: var(--spacing-md);
+
+        i {
+            color: var(--color-dark);
+
+            &:hover {
+                color: var(--color-orange);
+            }
+        }
+    }
+    
 }
